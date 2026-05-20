@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Amagalile Funeral Services</title>
+    <meta name="description" content="Comprehensive funeral services including body collection, caskets, tent hire, decoration, photography, and grief support across KwaZulu-Natal.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .services-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 9rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(201,169,110,0.1) 0%, transparent 50%);
+        }
+
+        .services-hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .services-hero p {
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .service-detail {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-detail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-detail:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-detail:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-detail-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .service-detail:hover .service-detail-icon {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .service-detail h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-detail p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .service-features li i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .process-section {
+            background: var(--bg-warm);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -2rem;
+            width: 2rem;
+            height: 2px;
+            background: var(--accent);
+            display: none;
+        }
+
+        .process-step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .process-step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services Logo">
+                <div class="logo-text">Amagalile<span>Funeral Services</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="plans.html">Plans</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="preplanning.html">Pre-Planning</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="services-hero">
+        <h1 class="animate">Our Services</h1>
+        <p class="animate-delay-1">Comprehensive funeral solutions delivered with dignity, compassion, and unwavering respect for your loved ones.</p>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-detail animate">
+                    <div class="service-detail-icon"><i class="fas fa-ambulance"></i></div>
+                    <h3>Body Collection & Transport</h3>
+                    <p>We provide prompt, dignified, and professional transportation of the deceased from hospitals, homes, or accident scenes to our mortuary facilities. Available 24 hours a day, 7 days a week.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Available 24/7, including public holidays</li>
+                        <li><i class="fas fa-check"></i> Professional, trained staff</li>
+                        <li><i class="fas fa-check"></i> Refrigerated transport vehicles</li>
+                        <li><i class="fas fa-check"></i> Dignified handling at all times</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail animate-delay-1">
+                    <div class="service-detail-icon"><i class="fas fa-cross"></i></div>
+                    <h3>Caskets & Coffins</h3>
+                    <p>We offer a wide selection of caskets and coffins to honor your loved one with dignity. From economical options to premium handcrafted designs, we have choices for every family.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Standard and deluxe caskets</li>
+                        <li><i class="fas fa-check"></i> Custom designs available</li>
+                        <li><i class="fas fa-check"></i> Various wood finishes</li>
+                        <li><i class="fas fa-check"></i> Interior lining options</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail animate">
+                    <div class="service-detail-icon"><i class="fas fa-home"></i></div>
+                    <h3>Tent & Equipment Hire</h3>
+                    <p>Complete funeral setup including tents, chairs, tables, and all necessary equipment. We handle delivery, setup, and breakdown so your family can focus on what matters.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> 2-pole and 4-pole tent structures</li>
+                        <li><i class="fas fa-check"></i> Up to 100 chairs included</li>
+                        <li><i class="fas fa-check"></i> Tables and draping</li>
+                        <li><i class="fas fa-check"></i> Full setup and breakdown service</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail animate-delay-1">
+                    <div class="service-detail-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>Decoration & Flowers</h3>
+                    <p>Beautiful floral arrangements and venue decoration to create a respectful, comforting atmosphere that honors the memory of your loved one.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Fresh flower arrangements</li>
+                        <li><i class="fas fa-check"></i> Casket wreaths and sprays</li>
+                        <li><i class="fas fa-check"></i> Venue draping and decor</li>
+                        <li><i class="fas fa-check"></i> Custom color themes</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail animate">
+                    <div class="service-detail-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Photography & Video</h3>
+                    <p>Professional documentation of the funeral service to preserve memories and honor the life lived. Discreet, respectful coverage of the proceedings.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Professional photographers</li>
+                        <li><i class="fas fa-check"></i> Video recording available</li>
+                        <li><i class="fas fa-check"></i> Digital photo albums</li>
+                        <li><i class="fas fa-check"></i> DVD/USB delivery</li>
+                    </ul>
+                </div>
+
+                <div class="service-detail animate-delay-1">
+                    <div class="service-detail-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Grief Support & Counseling</h3>
+                    <p>Compassionate guidance and emotional support for families navigating the difficult journey of loss. We connect you with professional counselors when needed.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Bereavement counseling referrals</li>
+                        <li><i class="fas fa-check"></i> Family liaison officers</li>
+                        <li><i class="fas fa-check"></i> Support group information</li>
+                        <li><i class="fas fa-check"></i> Follow-up care</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>How It Works</h2>
+                <div class="divider"></div>
+                <p>Our streamlined process ensures your family receives prompt, dignified care when you need it most.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step animate">
+                    <div class="process-step-number">1</div>
+                    <h4>Contact Us</h4>
+                    <p>Call our 24/7 hotline immediately when a loved one passes. We respond promptly to all calls.</p>
+                </div>
+                <div class="process-step animate-delay-1">
+                    <div class="process-step-number">2</div>
+                    <h4>Collection</h4>
+                    <p>Our team arrives discreetly to collect and transport your loved one with the utmost dignity.</p>
+                </div>
+                <div class="process-step animate-delay-2">
+                    <div class="process-step-number">3</div>
+                    <h4>Arrangements</h4>
+                    <p>We guide you through all arrangements—casket selection, venue, flowers, and service details.</p>
+                </div>
+                <div class="process-step animate-delay-3">
+                    <div class="process-step-number">4</div>
+                    <h4>The Service</h4>
+                    <p>We handle all logistics on the day, ensuring a respectful and dignified farewell.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--white); padding: 4rem 2rem; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Need Immediate Assistance?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">We are available 24 hours a day, 7 days a week. Do not hesitate to reach out during your time of need.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:0681688105" class="btn btn-primary btn-lg"><i class="fas fa-phone"></i> 068 168 8105</a>
+                <a href="tel:0684439045" class="btn btn-outline btn-lg"><i class="fas fa-phone"></i> 068 443 9045</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services">
+                <p>Providing dignified and compassionate funeral services to families across KwaZulu-Natal.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="plans.html">Plans</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Our Plans</h4>
+                <ul class="footer-links">
+                    <li><a href="plans.html">Plan A - R300/month</a></li>
+                    <li><a href="plans.html">Plan B - R240/month</a></li>
+                    <li><a href="plans.html">Plan C - R190/month</a></li>
+                    <li><a href="preplanning.html">Pre-Planning</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Contact Us</h4>
+                <div class="footer-contact">
+                    <p><i class="fas fa-phone"></i> <a href="tel:0681688105">068 168 8105</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:0684439045">068 443 9045</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:amagalilefs@gmail.com">amagalilefs@gmail.com</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> 54 Moodieblue Center, Pinetown</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amagalile Funeral Services. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.animate, .animate-delay-1, .animate-delay-2, .animate-delay-3').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

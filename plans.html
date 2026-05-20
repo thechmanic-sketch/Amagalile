@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funeral Plans | Amagalile Funeral Services</title>
+    <meta name="description" content="Affordable funeral plans starting from R190/month. No joining fee, 4 month waiting period. Plan A R300, Plan B R240, Plan C R190.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .plans-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 9rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plans-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(201,169,110,0.1) 0%, transparent 50%);
+        }
+
+        .plans-hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .plans-hero p {
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+        }
+
+        .plans-hero .badge-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .plan-card.featured {
+            border: 2px solid var(--accent);
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 1.2rem;
+            right: -2.5rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.4rem 2.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transform: rotate(45deg);
+            z-index: 2;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.featured:hover {
+            transform: scale(1.03) translateY(-10px);
+        }
+
+        .plan-header {
+            padding: 2.5rem 2rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .plan-header h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .plan-header .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+
+        .plan-header .price span {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .plan-body {
+            padding: 1.5rem 2rem;
+        }
+
+        .plan-body ul {
+            list-style: none;
+        }
+
+        .plan-body li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        .plan-body li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-body li i {
+            color: var(--accent);
+            font-size: 0.85rem;
+            width: 16px;
+        }
+
+        .plan-body li.not-included {
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .plan-body li.not-included i {
+            color: var(--text-light);
+        }
+
+        .plan-footer {
+            padding: 0 2rem 2rem;
+            text-align: center;
+        }
+
+        .plan-footer .btn {
+            width: 100%;
+        }
+
+        .comparison-section {
+            background: var(--bg-warm);
+        }
+
+        .comparison-table-wrapper {
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .comparison-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th:first-child {
+            border-radius: var(--radius-md) 0 0 0;
+        }
+
+        .comparison-table th:last-child {
+            border-radius: 0 var(--radius-md) 0 0;
+        }
+
+        .comparison-table td {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .comparison-table tr:hover td {
+            background: var(--bg-cream);
+        }
+
+        .comparison-table .check {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .comparison-table .cross {
+            color: var(--text-light);
+        }
+
+        .faq-section {
+            background: var(--white);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .faq-item {
+            background: var(--bg-cream);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--bg-warm);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            color: var(--accent);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.25rem;
+            max-height: 200px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 1024px) {
+            .plans-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .plan-card.featured {
+                transform: scale(1);
+                order: -1;
+            }
+            .plan-card.featured:hover {
+                transform: scale(1) translateY(-10px);
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .plans-hero h1 {
+                font-size: 2.2rem;
+            }
+            .comparison-table th,
+            .comparison-table td {
+                padding: 0.75rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services Logo">
+                <div class="logo-text">Amagalile<span>Funeral Services</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="plans.html" class="active">Plans</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="preplanning.html">Pre-Planning</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="plans-hero">
+        <h1 class="animate">Funeral Plans</h1>
+        <p class="animate-delay-1">Affordable, comprehensive coverage for your entire family. Choose the plan that gives you peace of mind.</p>
+        <div class="badge-group animate-delay-2">
+            <span class="badge"><i class="fas fa-check-circle"></i> No Joining Fee</span>
+            <span class="badge"><i class="fas fa-clock"></i> 4 Month Waiting Period</span>
+            <span class="badge"><i class="fas fa-users"></i> Covers 10 Family Members</span>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Choose Your Plan</h2>
+                <div class="divider"></div>
+                <p>All plans include dignified body collection, professional preparation, casket provision, tent and chair hire, hearse transport, and refreshments. Select the plan with the benefits that matter most to your family.</p>
+            </div>
+            <div class="plans-grid">
+                <!-- Plan A -->
+                <div class="plan-card animate">
+                    <div class="plan-header">
+                        <h3>Plan A</h3>
+                        <div class="price">R 300<span> / month</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Body collection & removal</li>
+                            <li><i class="fas fa-check"></i> Casket (standard)</li>
+                            <li><i class="fas fa-check"></i> Flowers & decoration</li>
+                            <li><i class="fas fa-check"></i> Tent & 100 chairs</li>
+                            <li><i class="fas fa-check"></i> 2-pole tent structure</li>
+                            <li><i class="fas fa-check"></i> <strong>R 2,000</strong> grocery allowance</li>
+                            <li><i class="fas fa-check"></i> Body washing & preparation</li>
+                            <li><i class="fas fa-check"></i> Hearse & family car</li>
+                            <li><i class="fas fa-check"></i> Refreshments for mourners</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contact.html?plan=a" class="btn btn-primary">Select Plan A</a>
+                    </div>
+                </div>
+
+                <!-- Plan B (Featured) -->
+                <div class="plan-card featured animate-delay-1">
+                    <div class="plan-header">
+                        <h3>Plan B</h3>
+                        <div class="price">R 240<span> / month</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Body collection & removal</li>
+                            <li><i class="fas fa-check"></i> Casket (standard)</li>
+                            <li><i class="fas fa-check"></i> Flowers & decoration</li>
+                            <li><i class="fas fa-check"></i> Tent & 100 chairs</li>
+                            <li><i class="fas fa-check"></i> 2-pole tent structure</li>
+                            <li><i class="fas fa-check"></i> <strong>R 1,000</strong> grocery allowance</li>
+                            <li><i class="fas fa-check"></i> Body washing & preparation</li>
+                            <li><i class="fas fa-check"></i> Hearse & family car</li>
+                            <li><i class="fas fa-check"></i> Refreshments for mourners</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contact.html?plan=b" class="btn btn-accent">Select Plan B</a>
+                    </div>
+                </div>
+
+                <!-- Plan C -->
+                <div class="plan-card animate-delay-2">
+                    <div class="plan-header">
+                        <h3>Plan C</h3>
+                        <div class="price">R 190<span> / month</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Body collection & removal</li>
+                            <li><i class="fas fa-check"></i> Casket (standard)</li>
+                            <li><i class="fas fa-check"></i> Flowers & decoration</li>
+                            <li><i class="fas fa-check"></i> Tent & 100 chairs</li>
+                            <li class="not-included"><i class="fas fa-times"></i> 2-pole tent structure</li>
+                            <li class="not-included"><i class="fas fa-times"></i> Grocery allowance</li>
+                            <li><i class="fas fa-check"></i> Body washing & preparation</li>
+                            <li><i class="fas fa-check"></i> Hearse & family car</li>
+                            <li><i class="fas fa-check"></i> Refreshments for mourners</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contact.html?plan=c" class="btn btn-primary">Select Plan C</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison-section section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Plan Comparison</h2>
+                <div class="divider"></div>
+                <p>Compare all plans side by side to find the perfect fit for your family.</p>
+            </div>
+            <div class="comparison-table-wrapper animate">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th style="text-align:center">Plan C<br><small>R190/mo</small></th>
+                            <th style="text-align:center">Plan B<br><small>R240/mo</small></th>
+                            <th style="text-align:center">Plan A<br><small>R300/mo</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Body Collection & Removal</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Casket (Standard)</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Flowers & Decoration</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Tent & 100 Chairs</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>2-Pole Tent Structure</td><td style="text-align:center" class="cross"><i class="fas fa-times"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Grocery Allowance</td><td style="text-align:center" class="cross"><i class="fas fa-times"></i></td><td style="text-align:center" class="check">R1,000</td><td style="text-align:center" class="check">R2,000</td></tr>
+                        <tr><td>Body Washing & Preparation</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Hearse & Family Car</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Refreshments</td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td><td style="text-align:center" class="check"><i class="fas fa-check"></i></td></tr>
+                        <tr><td>Family Members Covered</td><td style="text-align:center">10</td><td style="text-align:center">10</td><td style="text-align:center">10</td></tr>
+                        <tr><td>Waiting Period</td><td style="text-align:center">4 Months</td><td style="text-align:center">4 Months</td><td style="text-align:center">4 Months</td></tr>
+                        <tr><td>Joining Fee</td><td style="text-align:center" class="check">None</td><td style="text-align:center" class="check">None</td><td style="text-align:center" class="check">None</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Frequently Asked Questions</h2>
+                <div class="divider"></div>
+                <p>Common questions about our funeral plans and coverage.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item animate">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Who is covered under the plan?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Each plan covers up to 10 family members. This includes the main member, spouse, children, parents, and extended family members under the same household.</div>
+                </div>
+                <div class="faq-item animate-delay-1">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What is the waiting period?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">There is a 4-month waiting period from the date of your first payment. Accidental death is covered immediately with no waiting period.</div>
+                </div>
+                <div class="faq-item animate">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Is there a joining fee?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">No. We currently have a special offer with no joining fee. You only pay your monthly premium starting from R190 per month.</div>
+                </div>
+                <div class="faq-item animate-delay-1">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Can I upgrade my plan later?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Yes, you can upgrade your plan at any time. The new benefits will be available after a short adjustment period. Contact our office to discuss upgrade options.</div>
+                </div>
+                <div class="faq-item animate">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>What happens if I miss a payment?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">We offer a grace period for missed payments. However, continued non-payment may result in suspension of coverage. We encourage you to contact us immediately if you're facing payment difficulties.</div>
+                </div>
+                <div class="faq-item animate-delay-1">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>How do I claim when someone passes?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">Simply call our 24/7 emergency line (068 168 8105 or 068 443 9045). We will guide you through the process and begin arrangements immediately. You will need the deceased's ID and your membership details.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--white); padding: 4rem 2rem; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; color: var(--primary);">Still Have Questions?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Our team is ready to help you choose the right plan for your family.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-phone"></i> Contact Us</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services">
+                <p>Providing dignified and compassionate funeral services to families across KwaZulu-Natal.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="plans.html">Plans</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Our Plans</h4>
+                <ul class="footer-links">
+                    <li><a href="plans.html">Plan A - R300/month</a></li>
+                    <li><a href="plans.html">Plan B - R240/month</a></li>
+                    <li><a href="plans.html">Plan C - R190/month</a></li>
+                    <li><a href="preplanning.html">Pre-Planning</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Contact Us</h4>
+                <div class="footer-contact">
+                    <p><i class="fas fa-phone"></i> <a href="tel:0681688105">068 168 8105</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:0684439045">068 443 9045</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:amagalilefs@gmail.com">amagalilefs@gmail.com</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> 54 Moodieblue Center, Pinetown</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amagalile Funeral Services. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate, .animate-delay-1, .animate-delay-2, .animate-delay-3').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

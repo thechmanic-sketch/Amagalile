@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amagalile Funeral Services | Dignity, Compassion & Peace</title>
+    <meta name="description" content="Amagalile Funeral Services provides dignified funeral services across KwaZulu-Natal. Pre-planning, body collection, caskets, tents, and compassionate support.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================
+           4-WAY HERO SLIDER
+           ============================================ */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 700px;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .slide-content h1 {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide-content h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .slide-content p {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            text-shadow: 0 1px 10px rgba(0,0,0,0.3);
+        }
+
+        .slide-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Slider Navigation */
+        .slider-nav {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            border: 2px solid rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .slider-dot:hover {
+            background: rgba(255,255,255,0.8);
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .slider-arrow {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            pointer-events: all;
+            font-size: 1.2rem;
+        }
+
+        .slider-arrow:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Slide-specific backgrounds */
+        .slide-1 .slide-bg { background-image: url('images/sunset.jpg'); }
+        .slide-2 .slide-bg { background-image: url('images/candlelight.jpg'); }
+        .slide-3 .slide-bg { background-image: url('images/garden.jpg'); }
+        .slide-4 .slide-bg { background-image: url('images/family.jpg'); }
+
+        /* Features Bar */
+        .features-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .features-bar-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .feature-item i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            width: 50px;
+            height: 50px;
+            background: var(--bg-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .feature-item div strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-item div span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Image Gallery Section */
+        .gallery-section {
+            background: var(--bg-warm);
+            padding: 5rem 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(26,58,74,0.7) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            color: var(--white);
+            z-index: 2;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .gallery-caption h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        /* Services Preview with Images */
+        .services-preview {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(255,255,255,1) 0%, transparent 100%);
+        }
+
+        .service-content {
+            padding: 0 1.5rem 1.5rem;
+            margin-top: -30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 1.5rem;
+            border: 4px solid var(--white);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .service-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .service-link:hover {
+            gap: 0.75rem;
+            color: var(--accent-dark);
+        }
+
+        /* Plans Preview */
+        .plans-preview {
+            background: linear-gradient(to bottom, var(--bg-warm), var(--bg-cream));
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .plan-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .plan-card.featured {
+            border: 2px solid var(--accent);
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 1.2rem;
+            right: -2.5rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.4rem 2.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transform: rotate(45deg);
+            z-index: 2;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .plan-card.featured:hover {
+            transform: scale(1.03) translateY(-10px);
+        }
+
+        .plan-header {
+            padding: 2.5rem 2rem 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+
+        .plan-header h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .plan-header .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+
+        .plan-header .price span {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .plan-body {
+            padding: 1.5rem 2rem;
+        }
+
+        .plan-body ul {
+            list-style: none;
+        }
+
+        .plan-body li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .plan-body li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-body li i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        .plan-footer {
+            padding: 0 2rem 2rem;
+            text-align: center;
+        }
+
+        .plan-footer .btn {
+            width: 100%;
+        }
+
+        .plans-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .plans-note p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .plans-note strong {
+            color: var(--primary);
+        }
+
+        /* About Preview with Image */
+        .about-preview {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            object-fit: cover;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-md);
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat h4 {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .stat p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Image Banner Section */
+        .image-banner {
+            position: relative;
+            height: 400px;
+            background: url('images/ceremony.jpg') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .image-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(26,58,74,0.7);
+        }
+
+        .image-banner-content {
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+            max-width: 700px;
+            padding: 2rem;
+        }
+
+        .image-banner-content h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .image-banner-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--bg-warm);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius-md);
+            position: relative;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            font-size: 5rem;
+            color: var(--accent);
+            opacity: 0.15;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .testimonial-author div strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .testimonial-author div span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(201,169,110,0.1) 0%, transparent 50%);
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .slide-content h1 {
+                font-size: 2.8rem;
+            }
+            .features-bar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(4, 200px);
+            }
+            .gallery-item.large {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+            .services-grid,
+            .plans-grid,
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .about-image::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider {
+                min-height: 600px;
+            }
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            .slide-content p {
+                font-size: 1rem;
+            }
+            .features-bar-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(6, 200px);
+            }
+            .gallery-item.large,
+            .gallery-item.wide {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .services-grid,
+            .plans-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .plan-card.featured {
+                transform: scale(1);
+            }
+            .plan-card.featured:hover {
+                transform: scale(1) translateY(-10px);
+            }
+            .stats {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .image-banner {
+                background-attachment: scroll;
+            }
+            .image-banner-content h2 {
+                font-size: 1.8rem;
+            }
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services Logo">
+                <div class="logo-text">
+                    Amagalile
+                    <span>Funeral Services</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="plans.html">Plans</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="preplanning.html">Pre-Planning</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 4-Way Hero Slider -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <!-- Slide 1 -->
+            <div class="slide slide-1 active">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <h1>A Gift of <span>Peace</span> for Your Family</h1>
+                    <p>Pre-planning your funeral is a final act of love. It relieves your loved ones of emotional and financial stress during a time of grief.</p>
+                    <div class="slide-buttons">
+                        <a href="plans.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-clipboard-list"></i> View Our Plans
+                        </a>
+                        <a href="contact.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: var(--white);">
+                            <i class="fas fa-phone"></i> Speak to Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide slide-2">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <h1>Honoring Lives with <span>Dignity</span></h1>
+                    <p>We provide comprehensive funeral services that celebrate the life lived while offering comfort and support to those who mourn.</p>
+                    <div class="slide-buttons">
+                        <a href="services.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-heart"></i> Our Services
+                        </a>
+                        <a href="about.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: var(--white);">
+                            <i class="fas fa-users"></i> About Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide slide-3">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <h1>Affordable Plans for <span>Every Family</span></h1>
+                    <p>No joining fee and only 4 months waiting period. Plans starting from just R190 per month for comprehensive coverage.</p>
+                    <div class="slide-buttons">
+                        <a href="plans.html" class="btn btn-primary btn-lg">
+                            <i class="fas fa-shield-alt"></i> See Plans
+                        </a>
+                        <a href="preplanning.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: var(--white);">
+                            <i class="fas fa-info-circle"></i> Why Pre-Plan?
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide slide-4">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <h1>Here for You <span>24/7</span></h1>
+                    <p>When you need us most, we are always available. Immediate assistance, compassionate care, and professional service around the clock.</p>
+                    <div class="slide-buttons">
+                        <a href="tel:0681688105" class="btn btn-primary btn-lg">
+                            <i class="fas fa-phone"></i> Call Now
+                        </a>
+                        <a href="contact.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: var(--white);">
+                            <i class="fas fa-envelope"></i> Message Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Navigation -->
+        <div class="slider-arrows">
+            <button class="slider-arrow" onclick="prevSlide()" aria-label="Previous slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-arrow" onclick="nextSlide()" aria-label="Next slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="slider-nav">
+            <button class="slider-dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+            <button class="slider-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+            <button class="slider-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+            <button class="slider-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <div class="features-bar">
+        <div class="features-bar-grid">
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <strong>No Joining Fee</strong>
+                    <span>Start immediately</span>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <strong>4 Month Wait</strong>
+                    <span>Quick coverage</span>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-headset"></i>
+                <div>
+                    <strong>24/7 Support</strong>
+                    <span>Always available</span>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-heart"></i>
+                <div>
+                    <strong>Dignified Care</strong>
+                    <span>With compassion</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Our Work</h2>
+                <div class="divider"></div>
+                <p>Creating beautiful, dignified farewells that honor the memory of your loved ones.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item large animate">
+                    <img src="images/casket.jpg" alt="Elegant casket with flowers">
+                    <div class="gallery-caption">
+                        <h4>Dignified Caskets</h4>
+                        <p>Beautiful arrangements for every family</p>
+                    </div>
+                </div>
+                <div class="gallery-item animate-delay-1">
+                    <img src="images/wreath.jpg" alt="Funeral wreath">
+                    <div class="gallery-caption">
+                        <h4>Floral Tributes</h4>
+                        <p>Elegant wreaths and sprays</p>
+                    </div>
+                </div>
+                <div class="gallery-item animate-delay-2">
+                    <img src="images/hearse.jpg" alt="Hearse transport">
+                    <div class="gallery-caption">
+                        <h4>Transport</h4>
+                        <p>Professional hearse services</p>
+                    </div>
+                </div>
+                <div class="gallery-item wide animate">
+                    <img src="images/flowers.jpg" alt="White flower wreath">
+                    <div class="gallery-caption">
+                        <h4>Pure Elegance</h4>
+                        <p>White lily and rose arrangements</p>
+                    </div>
+                </div>
+                <div class="gallery-item animate-delay-1">
+                    <img src="images/memorial.jpg" alt="Memorial garden">
+                    <div class="gallery-caption">
+                        <h4>Memorial Gardens</h4>
+                        <p>Peaceful resting places</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview with Images -->
+    <section class="services-preview section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Our Services</h2>
+                <div class="divider"></div>
+                <p>Comprehensive funeral services delivered with dignity, compassion, and respect for your loved ones.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card animate">
+                    <div class="service-image">
+                        <img src="images/hearse.jpg" alt="Body Collection & Transport">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h3>Body Collection</h3>
+                        <p>Professional and dignified transportation of the deceased from the place of passing to our facilities, available 24/7.</p>
+                        <a href="services.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card animate-delay-1">
+                    <div class="service-image">
+                        <img src="images/casket.jpg" alt="Caskets & Coffins">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h3>Caskets & Coffins</h3>
+                        <p>A range of quality caskets and coffins to suit every budget and preference, from standard to premium options.</p>
+                        <a href="services.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card animate-delay-2">
+                    <div class="service-image">
+                        <img src="images/ceremony.jpg" alt="Tent & Equipment">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Tent & Equipment</h3>
+                        <p>Complete tent setups, chairs, and all necessary equipment for funeral services and gatherings.</p>
+                        <a href="services.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card animate">
+                    <div class="service-image">
+                        <img src="images/wreath.jpg" alt="Decoration">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3>Decoration</h3>
+                        <p>Beautiful floral arrangements and venue decoration to create a respectful and comforting atmosphere.</p>
+                        <a href="services.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card animate-delay-1">
+                    <div class="service-image">
+                        <img src="images/candlelight.jpg" alt="Photography">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>Photography</h3>
+                        <p>Professional documentation of the service to preserve memories and honor the life lived.</p>
+                        <a href="services.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="service-card animate-delay-2">
+                    <div class="service-image">
+                        <img src="images/family.jpg" alt="Grief Support">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Grief Support</h3>
+                        <p>Compassionate guidance and support for families navigating the difficult journey of loss.</p>
+                        <a href="services.html" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Preview -->
+    <section class="plans-preview section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Funeral Plans</h2>
+                <div class="divider"></div>
+                <p>Choose the plan that best suits your family's needs. No joining fee & only 4 months waiting period.</p>
+            </div>
+            <div class="plans-grid">
+                <!-- Plan A -->
+                <div class="plan-card animate">
+                    <div class="plan-header">
+                        <h3>Plan A</h3>
+                        <div class="price">R 300<span> / month</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Body collection & removal</li>
+                            <li><i class="fas fa-check"></i> Casket (standard)</li>
+                            <li><i class="fas fa-check"></i> Flowers & decoration</li>
+                            <li><i class="fas fa-check"></i> Tent & 100 chairs</li>
+                            <li><i class="fas fa-check"></i> 2-pole tent structure</li>
+                            <li><i class="fas fa-check"></i> <strong>R 2,000</strong> grocery allowance</li>
+                            <li><i class="fas fa-check"></i> Body washing & preparation</li>
+                            <li><i class="fas fa-check"></i> Hearse & family car</li>
+                            <li><i class="fas fa-check"></i> Refreshments</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Plan B (Featured) -->
+                <div class="plan-card featured animate-delay-1">
+                    <div class="plan-header">
+                        <h3>Plan B</h3>
+                        <div class="price">R 240<span> / month</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Body collection & removal</li>
+                            <li><i class="fas fa-check"></i> Casket (standard)</li>
+                            <li><i class="fas fa-check"></i> Flowers & decoration</li>
+                            <li><i class="fas fa-check"></i> Tent & 100 chairs</li>
+                            <li><i class="fas fa-check"></i> 2-pole tent structure</li>
+                            <li><i class="fas fa-check"></i> <strong>R 1,000</strong> grocery allowance</li>
+                            <li><i class="fas fa-check"></i> Body washing & preparation</li>
+                            <li><i class="fas fa-check"></i> Hearse & family car</li>
+                            <li><i class="fas fa-check"></i> Refreshments</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contact.html" class="btn btn-accent">Enquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Plan C -->
+                <div class="plan-card animate-delay-2">
+                    <div class="plan-header">
+                        <h3>Plan C</h3>
+                        <div class="price">R 190<span> / month</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Body collection & removal</li>
+                            <li><i class="fas fa-check"></i> Casket (standard)</li>
+                            <li><i class="fas fa-check"></i> Flowers & decoration</li>
+                            <li><i class="fas fa-check"></i> Tent & 100 chairs</li>
+                            <li><i class="fas fa-check"></i> Body washing & preparation</li>
+                            <li><i class="fas fa-check"></i> Hearse & family car</li>
+                            <li><i class="fas fa-check"></i> Refreshments</li>
+                        </ul>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="plans-note animate">
+                <p><strong>No joining fee</strong> special offer & only <strong>4 months waiting period</strong>. All plans cover up to 10 family members.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Banner Section -->
+    <section class="image-banner">
+        <div class="image-banner-content animate">
+            <h2>Honoring Traditions, Embracing Diversity</h2>
+            <p>We respect and accommodate all cultural and religious traditions, ensuring every farewell is meaningful and true to your family's heritage.</p>
+            <a href="services.html" class="btn btn-white btn-lg">
+                <i class="fas fa-globe"></i> Our Cultural Services
+            </a>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="about-preview section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image animate">
+                    <img src="images/storefront.jpg" alt="Amagalile Funeral Services Office">
+                </div>
+                <div class="about-content animate-delay-1">
+                    <h2>About Amagalile</h2>
+                    <p>Founded on the principles of dignity, compassion, and respect, Amagalile Funeral Services has been serving families across KwaZulu-Natal with unwavering commitment.</p>
+                    <p>We understand that losing a loved one is one of life's most challenging experiences. Our mission is to provide comprehensive funeral services that honor the deceased while supporting grieving families.</p>
+                    <a href="about.html" class="btn btn-outline">
+                        <i class="fas fa-arrow-right"></i> Learn Our Story
+                    </a>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <h4>15+</h4>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat">
+                            <h4>2,000+</h4>
+                            <p>Families Served</p>
+                        </div>
+                        <div class="stat">
+                            <h4>24/7</h4>
+                            <p>Support Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>What Families Say</h2>
+                <div class="divider"></div>
+                <p>We are honored to have supported many families during their most difficult times.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate">
+                    <p>"Amagalile handled everything with such grace and professionalism. During our darkest hour, they were a beacon of support. The team treated our mother with the utmost respect."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">N</div>
+                        <div>
+                            <strong>The Ndlovu Family</strong>
+                            <span>Pinetown, KZN</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-delay-1">
+                    <p>"We pre-planned with Amagalile two years ago. When my father passed, everything was handled exactly as he wished. No stress, no confusion—just peace of mind."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">M</div>
+                        <div>
+                            <strong>The Mthembu Family</strong>
+                            <span>KwaMashu, KZN</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-delay-2">
+                    <p>"The team went above and beyond. From the tent setup to the beautiful flowers, every detail was perfect. They truly understand the meaning of dignity in farewell."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">Z</div>
+                        <div>
+                            <strong>The Zulu Family</strong>
+                            <span>Durban, KZN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="animate">Ready to Pre-Plan?</h2>
+            <p class="animate-delay-1">Give your family the gift of peace. Inquire about pre-planning today and secure your loved ones' future.</p>
+            <div class="cta-buttons animate-delay-2">
+                <a href="contact.html" class="btn btn-white btn-lg">
+                    <i class="fas fa-phone"></i> Call Us Today
+                </a>
+                <a href="preplanning.html" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.5); color: var(--white);">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services">
+                <p>Providing dignified and compassionate funeral services to families across KwaZulu-Natal. Honoring lives, supporting families, preserving memories.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="plans.html">Plans</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Our Plans</h4>
+                <ul class="footer-links">
+                    <li><a href="plans.html">Plan A - R300/month</a></li>
+                    <li><a href="plans.html">Plan B - R240/month</a></li>
+                    <li><a href="plans.html">Plan C - R190/month</a></li>
+                    <li><a href="preplanning.html">Pre-Planning</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Contact Us</h4>
+                <div class="footer-contact">
+                    <p><i class="fas fa-phone"></i> <a href="tel:0681688105">068 168 8105</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:0684439045">068 443 9045</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:amagalilefs@gmail.com">amagalilefs@gmail.com</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> 54 Moodieblue Center, Pinetown</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amagalile Funeral Services. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 4-Way Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            const prev = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(prev);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        // Auto-advance slides every 6 seconds
+        slideInterval = setInterval(nextSlide, 6000);
+
+        // Pause on hover
+        const slider = document.querySelector('.hero-slider');
+        slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        slider.addEventListener('mouseleave', resetInterval);
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate, .animate-delay-1, .animate-delay-2, .animate-delay-3, .animate-delay-4').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

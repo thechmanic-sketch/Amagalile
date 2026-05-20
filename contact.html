@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Amagalile Funeral Services</title>
+    <meta name="description" content="Contact Amagalile Funeral Services. 24/7 emergency line, two offices in Pinetown and Hillcrest. Call 068 168 8105 or 068 443 9045.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 9rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(201,169,110,0.1) 0%, transparent 50%);
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-hero p {
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+        }
+
+        .emergency-banner {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .emergency-banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .emergency-banner i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .emergency-banner h3 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .emergency-banner p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .emergency-banner .btn-white {
+            background: var(--white);
+            color: #c0392b;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .emergency-banner .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info > p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            background: var(--bg-cream);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--accent);
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover i {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .contact-item div strong {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .contact-item div span,
+        .contact-item div a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+            line-height: 1.6;
+            transition: color 0.3s;
+        }
+
+        .contact-item div a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form-wrapper {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--bg-cream);
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(201,169,110,0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .locations-section {
+            background: var(--bg-warm);
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .location-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .location-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .location-card h3 i {
+            color: var(--accent);
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .location-detail i {
+            color: var(--accent);
+            margin-top: 3px;
+            font-size: 0.9rem;
+            width: 16px;
+        }
+
+        .location-detail div strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .location-detail div span,
+        .location-detail div a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .location-detail div a:hover {
+            color: var(--accent);
+        }
+
+        .hours-box {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .hours-box strong {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .map-section {
+            background: var(--white);
+            padding: 0;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--bg-warm) 0%, var(--bg-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            color: var(--text-muted);
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            color: var(--accent);
+        }
+
+        .map-placeholder p {
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.2rem;
+            }
+            .emergency-banner-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services Logo">
+                <div class="logo-text">Amagalile<span>Funeral Services</span></div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="plans.html">Plans</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="preplanning.html">Pre-Planning</a></li>
+                <li><a href="contact.html" class="nav-cta active">Contact Us</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="contact-hero">
+        <h1 class="animate">Get in Touch</h1>
+        <p class="animate-delay-1">We are here for you 24 hours a day, 7 days a week. Reach out for immediate assistance or to schedule a consultation.</p>
+    </section>
+
+    <div class="emergency-banner">
+        <div class="emergency-banner-content">
+            <i class="fas fa-exclamation-circle"></i>
+            <div>
+                <h3>24/7 Emergency Line</h3>
+                <p>Immediate assistance available now</p>
+            </div>
+            <a href="tel:0681688105" class="btn-white"><i class="fas fa-phone"></i> 068 168 8105</a>
+            <a href="tel:0684439045" class="btn-white"><i class="fas fa-phone"></i> 068 443 9045</a>
+        </div>
+    </div>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info animate">
+                    <h2>Contact Information</h2>
+                    <p>We understand that reaching out during a difficult time can be hard. Our team is trained to handle every call with sensitivity, patience, and professionalism.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone Numbers</strong>
+                                <a href="tel:0681688105">068 168 8105</a>
+                                <a href="tel:0684439045">068 443 9045</a>
+                                <a href="tel:0694537393">069 453 7393</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email Address</strong>
+                                <a href="mailto:amagalilefs@gmail.com">amagalilefs@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Office 1 - Pinetown</strong>
+                                <span>54 Moodieblue Center, 1st Floor, Unit 16<br>Pinetown, 3610</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Office 2 - Hillcrest</strong>
+                                <span>Shop 3B, 2 Chestnut Crescent<br>KwaMndebezi, Hillcrest, 3610</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Working Hours</strong>
+                                <span>Mon-Fri: 08:00 - 16:30</span>
+                                <span>Sat-Sun & Public Holidays: 09:00 - 14:00</span>
+                                <span style="color: var(--accent); font-weight: 600; margin-top: 0.25rem;">24/7 Emergency Line Always Open</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper animate-delay-1">
+                    <h3>Send Us a Message</h3>
+                    <p>Fill out the form below and we will respond within 24 hours.</p>
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Your first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Your last name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="Your email address">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">I am interested in *</label>
+                            <select id="interest" name="interest" required>
+                                <option value="">Select an option</option>
+                                <option value="plan-a">Plan A (R300/month)</option>
+                                <option value="plan-b">Plan B (R240/month)</option>
+                                <option value="plan-c">Plan C (R190/month)</option>
+                                <option value="preplanning">Pre-Planning Consultation</option>
+                                <option value="immediate">Immediate Assistance</option>
+                                <option value="general">General Enquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="How can we help you? Please share any specific needs or questions."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="locations-section section-padding">
+        <div class="container">
+            <div class="section-header animate">
+                <h2>Visit Our Offices</h2>
+                <div class="divider"></div>
+                <p>We have two convenient locations to serve you. Walk-ins are welcome during business hours.</p>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card animate">
+                    <h3><i class="fas fa-building"></i> Office No. 1</h3>
+                    <div class="location-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong>
+                            <span>54 Moodieblue Center<br>Pinetown, 1st Floor, Unit 16<br>3610</span>
+                        </div>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <a href="tel:0684439045">068 443 9045</a>
+                        </div>
+                    </div>
+                    <div class="hours-box">
+                        <strong>Working Hours</strong>
+                        <p>Monday - Friday: 08:00 - 16:30</p>
+                        <p>Saturday: 09:00 - 14:00</p>
+                        <p>Sunday & Public Holidays: 09:00 - 14:00</p>
+                    </div>
+                </div>
+                <div class="location-card animate-delay-1">
+                    <h3><i class="fas fa-store"></i> Office No. 2</h3>
+                    <div class="location-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address</strong>
+                            <span>Shop 3B, 2 Chestnut Crescent<br>KwaMndebezi, Hillcrest<br>3610</span>
+                        </div>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong>
+                            <a href="tel:0694537393">069 453 7393</a>
+                        </div>
+                    </div>
+                    <div class="hours-box">
+                        <strong>Working Hours</strong>
+                        <p>Monday - Friday: 08:00 - 16:30</p>
+                        <p>Saturday: 09:00 - 14:00</p>
+                        <p>Sunday & Public Holidays: 09:00 - 14:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <p>Interactive Map Integration Available</p>
+            <span style="font-size: 0.9rem; color: var(--text-light);">Contact your web developer to add Google Maps</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="Amagalile Funeral Services">
+                <p>Providing dignified and compassionate funeral services to families across KwaZulu-Natal.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="plans.html">Plans</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Our Plans</h4>
+                <ul class="footer-links">
+                    <li><a href="plans.html">Plan A - R300/month</a></li>
+                    <li><a href="plans.html">Plan B - R240/month</a></li>
+                    <li><a href="plans.html">Plan C - R190/month</a></li>
+                    <li><a href="preplanning.html">Pre-Planning</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Contact Us</h4>
+                <div class="footer-contact">
+                    <p><i class="fas fa-phone"></i> <a href="tel:0681688105">068 168 8105</a></p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:0684439045">068 443 9045</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:amagalilefs@gmail.com">amagalilefs@gmail.com</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> 54 Moodieblue Center, Pinetown</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Amagalile Funeral Services. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message. Our team will contact you within 24 hours. If this is an emergency, please call our 24/7 line: 068 168 8105');
+            document.getElementById('contactForm').reset();
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.animate, .animate-delay-1, .animate-delay-2, .animate-delay-3').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
